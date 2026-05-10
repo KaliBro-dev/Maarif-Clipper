@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAR AL MAARIF CLIPPER</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .upload-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .upload-box {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e8f0ff 100%);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-box:hover {
+            border-color: #4facfe;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.2);
+        }
+
+        .upload-box h3 {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .upload-box p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .preview-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .preview-box {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-box h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .controls {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .controls h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #ddd;
+            outline: none;
+            appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .process-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        .process-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .process-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .download-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(86, 171, 47, 0.4);
+        }
+
+        .canvas-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        #processCanvas {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-message {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .upload-section,
+            .preview-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DAR AL MAARIF CLIPPER</h1>
+            <p>Professional Image Clipping Tool - Clip JPG images using PNG borders</p>
+        </div>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <div class="upload-box" onclick="document.getElementById('pngInput').click()">
+                    <h3>Upload PNG Template</h3>
+                    <p>Select your PNG image that will serve as the clipping border</p>
+                    <button class="upload-btn" type="button">Choose PNG File</button>
+                    <input type="file" id="pngInput" class="file-input" accept="image/png" />
+                </div>
+
+                <div class="upload-box" onclick="document.getElementById('jpgInput').click()">
+                    <h3>Upload JPG Image</h3>
+                    <p>Select your JPG image that will be clipped to the PNG border</p>
+                    <button class="upload-btn" type="button">Choose JPG File</button>
+                    <input type="file" id="jpgInput" class="file-input" accept="image/jpeg,image/jpg" />
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <div class="preview-box">
+                    <h4>PNG Template</h4>
+                    <div id="pngPreview">No PNG selected</div>
+                </div>
+
+                <div class="preview-box">
+                    <h4>JPG Image</h4>
+                    <div id="jpgPreview">No JPG selected</div>
+                </div>
+
+                <div class="preview-box">
+                    <h4>Result Preview</h4>
+                    <div id="resultPreview">Process images to see result</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <h3>Adjustment Controls</h3>
+                
+                <div class="control-group">
+                    <label for="scaleSlider">JPG Image Size: <span id="scaleValue">100%</span></label>
+                    <input type="range" id="scaleSlider" class="slider" min="10" max="200" value="100" />
+                </div>
+
+                <div class="control-group">
+                    <label for="positionXSlider">Horizontal Position: <span id="positionXValue">50%</span></label>
+                    <input type="range" id="positionXSlider" class="slider" min="0" max="100" value="50" />
+                </div>
+
+                <div class="control-group">
+                    <label for="positionYSlider">Vertical Position: <span id="positionYValue">50%</span></label>
+                    <input type="range" id="positionYSlider" class="slider" min="0" max="100" value="50" />
+                </div>
+            </div>
+
+            <div class="status-message" id="statusMessage"></div>
+
+            <button class="process-btn" id="processBtn" onclick="processImages()">Clip Images</button>
+
+            <div class="download-section">
+                <button class="download-btn" id="downloadBtn" onclick="downloadResult()">Download Clipped Image</button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="processCanvas" style="display: none;"></canvas>
+
+    <script>
+        let pngImage = null;
+        let jpgImage = null;
+        let processedImageData = null;
+
+        // File input handlers
+        document.getElementById('pngInput').addEventListener('change', function(e) {
+            handleFileUpload(e, 'png');
+        });
+
+        document.getElementById('jpgInput').addEventListener('change', function(e) {
+            handleFileUpload(e, 'jpg');
+        });
+
+        // Slider event listeners
+        document.getElementById('scaleSlider').addEventListener('input', function(e) {
+            document.getElementById('scaleValue').textContent = e.target.value + '%';
+            if (pngImage && jpgImage) {
+                processImages();
+            }
+        });
+
+        document.getElementById('positionXSlider').addEventListener('input', function(e) {
+            document.getElementById('positionXValue').textContent = e.target.value + '%';
+            if (pngImage && jpgImage) {
+                processImages();
+            }
+        });
+
+        document.getElementById('positionYSlider').addEventListener('input', function(e) {
+            document.getElementById('positionYValue').textContent = e.target.value + '%';
+            if (pngImage && jpgImage) {
+                processImages();
+            }
+        });
+
+        function handleFileUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    if (type === 'png') {
+                        pngImage = img;
+                        showPreview('pngPreview', img);
+                        showStatus('PNG template loaded successfully!', 'success');
+                    } else {
+                        jpgImage = img;
+                        showPreview('jpgPreview', img);
+                        showStatus('JPG image loaded successfully!', 'success');
+                    }
+
+                    if (pngImage && jpgImage) {
+                        document.getElementById('processBtn').disabled = false;
+                        processImages(); // Auto-process when both images are loaded
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function showPreview(containerId, img) {
+            const container = document.getElementById(containerId);
+            const previewImg = document.createElement('img');
+            previewImg.src = img.src;
+            previewImg.className = 'preview-img';
+            container.innerHTML = '';
+            container.appendChild(previewImg);
+        }
+
+        function showStatus(message, type) {
+            const statusEl = document.getElementById('statusMessage');
+            statusEl.textContent = message;
+            statusEl.className = `status-message status-${type}`;
+            statusEl.style.display = 'block';
+            
+            setTimeout(() => {
+                statusEl.style.display = 'none';
+            }, 3000);
+        }
+
+        function processImages() {
+            if (!pngImage || !jpgImage) {
+                showStatus('Please upload both PNG and JPG images first!', 'error');
+                return;
+            }
+
+            const canvas = document.getElementById('processCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Set canvas size to PNG dimensions
+            canvas.width = pngImage.width;
+            canvas.height = pngImage.height;
+
+            // Get slider values
+            const scale = document.getElementById('scaleSlider').value / 100;
+            const positionX = document.getElementById('positionXSlider').value / 100;
+            const positionY = document.getElementById('positionYSlider').value / 100;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Calculate JPG dimensions and position
+            const jpgWidth = jpgImage.width * scale;
+            const jpgHeight = jpgImage.height * scale;
+            const jpgX = (canvas.width - jpgWidth) * positionX;
+            const jpgY = (canvas.height - jpgHeight) * positionY;
+
+            // Draw JPG image
+            ctx.drawImage(jpgImage, jpgX, jpgY, jpgWidth, jpgHeight);
+
+            // Create mask from PNG alpha channel
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.drawImage(pngImage, 0, 0);
+
+            // Store the result
+            processedImageData = canvas.toDataURL('image/png');
+
+            // Show result preview
+            const resultContainer = document.getElementById('resultPreview');
+            const resultImg = document.createElement('img');
+            resultImg.src = processedImageData;
+            resultImg.className = 'preview-img';
+            resultContainer.innerHTML = '';
+            resultContainer.appendChild(resultImg);
+
+            // Show download button
+            document.getElementById('downloadBtn').style.display = 'inline-block';
+            showStatus('Images processed successfully!', 'success');
+        }
+
+        function downloadResult() {
+            if (!processedImageData) {
+                showStatus('No processed image to download!', 'error');
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.download = 'dar-al-maarif-clipped-image.png';
+            link.href = processedImageData;
+            link.click();
+            showStatus('Image downloaded successfully!', 'success');
+        }
+
+        // Initialize
+        document.getElementById('processBtn').disabled = true;
+    </script>
+</body>
+</html>

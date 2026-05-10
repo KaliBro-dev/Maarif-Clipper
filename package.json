@@ -1,0 +1,33 @@
+{
+  "name": "daralmaarifclipper",
+  "version": "1.0.0",
+  "description": "Professional Image Clipping Tool",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.example.daralmaarifclipper",
+    "productName": "DarAlMaarifClipper",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true
+    },
+    "extraFiles": [
+      {
+        "from": "ffmpeg.dll",
+        "to": "."
+      }
+    ]
+  }
+}
